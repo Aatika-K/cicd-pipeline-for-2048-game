@@ -36,14 +36,13 @@ The lessons ahead are organized as follows:
 
 ## Architecture Diagram
 
-<!-- SCREENSHOT: Add the architecture diagram image here -->
-<img width="1692" height="930" alt="image" src="https://github.com/user-attachments/assets/4089e9b6-3fed-43f3-9fa2-d3e281bb1f4c" />
+<img width="1692" height="930" alt="image" src="https://github.com/user-attachments/assets/76a1385b-5475-4700-8c66-67801c3cd8cf" />
 
 ## Final Result
 
 Here is what the finished project looks like once everything is wired up:
 
-<img width="612" height="844" alt="image" src="https://github.com/user-attachments/assets/1b940b81-436f-4210-9969-88c724573b20" />
+<img width="1222" height="959" alt="Screenshot 2026-08-19 183135" src="https://github.com/user-attachments/assets/d4aef0d0-7d32-473e-9d2e-fe011d9e86aa" />
 
 ---
 
@@ -116,9 +115,9 @@ This repository is where every Docker image we build will be stored.
 4. Enter `2048-game-repo` as the repository name.
 5. Keep tag mutability as **Mutable** and leave scan-on-push at your preference.
 6. Click **Create repository**.
-7. Copy the **URI** shown in the repository list — it looks like `<account-id>.dkr.ecr.us-east-1.amazonaws.com/2048-game`. You will reuse this value throughout the project.
+7. Copy the **URI** shown in the repository list — it looks like `<account-id>.dkr.ecr.us-east-1.amazonaws.com/2048-game-repo`. You will reuse this value throughout the project.
 
-<img width="1731" height="267" alt="image" src="https://github.com/user-attachments/assets/066cb568-df2c-4df2-bb9d-cf20e9824b73" />
+<img width="1731" height="267" alt="Screenshot 2026-08-19 165348" src="https://github.com/user-attachments/assets/abe230ef-0677-4c6b-8881-bf77249ae6a7" />
 
 **Or using the AWS CLI:**
 
@@ -143,9 +142,9 @@ aws ecr describe-repositories --region us-east-1
 4. Under infrastructure, pick **AWS Fargate (serverless)**.
 5. Click **Create** and wait until the cluster status turns **Active**.
 
-<img width="1397" height="601" alt="image" src="https://github.com/user-attachments/assets/44fd71e8-5af2-44f4-b187-5b1b07a1c646" />
+<img width="1397" height="601" alt="Screenshot 2026-08-19 171907" src="https://github.com/user-attachments/assets/5d627731-378c-4e2a-b58d-ff2b162b1e43" />
 
-<img width="861" height="327" alt="image" src="https://github.com/user-attachments/assets/7a5ebb01-13e6-4fad-b79f-b176777cb14a" />
+<img width="787" height="309" alt="Screenshot 2026-08-19 172437" src="https://github.com/user-attachments/assets/103c309f-0f94-45a6-a58e-d331b2ec8051" />
 
 **Or using the AWS CLI:**
 
@@ -183,7 +182,7 @@ aws iam create-service-linked-role --aws-service-name ecs.amazonaws.com
 8. Turn **Public IP** on so the game can be reached from the internet.
 9. Click **Create** and wait for the task to reach the **Running** state.
 
-<img width="1664" height="218" alt="image" src="https://github.com/user-attachments/assets/d46ee902-f8bd-4050-a2b9-9a130045b76a" />
+<img width="1664" height="218" alt="Screenshot 2026-08-19 173510" src="https://github.com/user-attachments/assets/027fe73c-75e3-446f-9edf-4a5fe83bdfb4" />
 
 ---
 
@@ -298,7 +297,6 @@ Open the role you just created, choose **Add permissions → Create inline polic
 }
 ```
 
-<img width="1367" height="568" alt="image" src="https://github.com/user-attachments/assets/29fd6d92-b1c1-4d98-8425-bc199a63ddab" />
 
 ### 3.3 Create the CodeBuild project
 
@@ -319,7 +317,7 @@ Open the role you just created, choose **Add permissions → Create inline polic
 
 Press **Start build** and watch the phase logs. Every phase should finish with a **Succeeded** status.
 
-<img width="1310" height="727" alt="image" src="https://github.com/user-attachments/assets/35d62789-152b-44af-a900-9b573746fd25" />
+<img width="1452" height="788" alt="Screenshot 2026-08-19 180744" src="https://github.com/user-attachments/assets/87d1ffce-f25d-4dc4-b69d-419e8f9f0ef3" />
 
 ---
 
@@ -364,7 +362,7 @@ Press **Start build** and watch the phase logs. Every phase should finish with a
 
 Once created, the pipeline kicks off immediately. All three stages — Source, Build, and Deploy — should turn green.
 
-<img width="1031" height="437" alt="image" src="https://github.com/user-attachments/assets/fca621bb-2673-419f-bff5-55a8aea342b6" />
+<img width="1118" height="446" alt="Screenshot 2026-08-19 182813" src="https://github.com/user-attachments/assets/b8519d2c-74f3-4119-9eb3-26c8e22cd64d" />
 
 ---
 
@@ -374,7 +372,8 @@ Once created, the pipeline kicks off immediately. All three stages — Source, B
 2. Click the running task and copy its **Public IP**.
 3. Paste `http://<public-ip>` into your browser — the 2048 game should load.
 
-<img width="1222" height="959" alt="image" src="https://github.com/user-attachments/assets/b7f60874-c226-487b-ad6e-4a551f677c37" />
+<img width="1222" height="959" alt="Screenshot 2026-08-19 183135" src="https://github.com/user-attachments/assets/13bda45d-4f4e-413b-855a-cbc987e05fc6" />
+
 
 ### Test the end-to-end automation
 
@@ -390,7 +389,7 @@ CodePipeline should start on its own, rebuild the image, publish it to ECR, and 
 
 ---
 
-## Step 6: Clean Up Resources 🧹
+## Step 6: Clean Up Resources 
 
 Tear everything down so you don't keep accruing charges:
 
