@@ -72,8 +72,8 @@ Confirm the engine is alive before moving on:
 docker --version
 docker info
 ```
+<img width="407" height="159" alt="Screenshot 2026-08-19 164850" src="https://github.com/user-attachments/assets/bccada79-a23e-4bb5-a5a9-8447b93caf3f" />
 
-<img width="407" height="159" alt="image" src="https://github.com/user-attachments/assets/4f036f9d-da68-4170-8fe2-4776ee241396" />
 
 ### 2. Fetch and set up the AWS CLI
 
